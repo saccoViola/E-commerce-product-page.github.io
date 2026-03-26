@@ -40,7 +40,7 @@ It was a challenging process, and there are still a few things I’d like to ref
 
 ### What I learned
 
-JavaScript DOM manipulation: I used vanilla JavaScript to handle the lightbox modal, image gallery, and cart functionality — improving my understanding of event listeners, class toggling, and dynamic content updates.
+JavaScript DOM manipulation: I used vanilla JavaScript to handle the lightbox modal, image gallery, and cart functionality, improving my understanding of event listeners, class toggling, and dynamic content updates.
 
 Managing state in a simple app: even without a framework, I learned how to manage the state of the shopping cart, updating item quantity and total dynamically.
 
