@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     //cart variables and actions
-    const container = document.getElementById("container");
+
     const cartIcon = document.getElementById("cart"); //cart icon navbar
     const cartBox = document.getElementById("cart-box"); //cart box
     const cartEmpty = document.getElementById("cart-empty"); //what we see when cart is empty
@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const productName = document.getElementById("product-name"); //Fall Limited Edition Sneakers
 
-    const productImage = document.getElementById("cart-product-image"); //product image we see in cart
     const productDescription = document.getElementById("cart-product-description"); //product description we see in cart
 
     const deleteButton = document.getElementById("delete-product");//icon bin
@@ -20,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const cartProductPrice = document.getElementById("product-price");
     const price = document.getElementById("price");
     let productPrice = price.innerHTML;
-    // productPrice.style.fontSize = "1.5rem";
 
     let cartProductNumber = document.getElementById("cart-product-number");
     cartProductNumber.style.display = "none";
@@ -42,8 +40,11 @@ document.addEventListener("DOMContentLoaded", () => {
     //handling pictures in main page
 
     const smallPictures = document.querySelectorAll(".small-picture");
-    let mainPicture = document.getElementById("main-picture");
-    // const productImagesContainer = document.getElementById("product-images");
+    let homePicture = document.getElementById("main-picture")
+    let mainPictures = document.querySelectorAll(".main-picture hidden");
+
+    console.log(mainPictures)
+    console.log(smallPictures)
 
     smallPictures.forEach((picture) => {
         picture.addEventListener("click", () => {
@@ -54,7 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
             if(picture.classList.contains("is-selected")){
                 let currentImage = picture.previousElementSibling;
                 console.log(currentImage);
-                mainPicture.src = currentImage.src;
+                // mainPictures.forEach((bigPicture) => {
+                //     bigPicture.src = currentImage.src;
+                // })
+                homePicture.src = currentImage.src;
             } 
         });
     });
@@ -111,6 +115,8 @@ document.addEventListener("DOMContentLoaded", () => {
         
     }
 
+    const iconPrevious = document.getElementById("icon-previous");
+    const iconNext = document.getElementById("icon-next");
     //creating the lightbox
 
     const lightboxGallery = document.getElementById("lightbox-gallery");
@@ -127,23 +133,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // const body = document.getElementById("body");
     if(window.innerWidth >= 800) {
-        mainPicture.addEventListener("click", (e)=>{
+        homePicture.addEventListener("click", (e)=>{
         e.preventDefault();
         cartBox.classList.add("hidden");
         lightboxGallery.style.display = "flex";
         lightboxGallery.classList.remove("hidden");
-        
+        GoToNextPrevious(bigPictures, lightboxMainPicture)
         })
-    } 
+    } else{
+        iconNext.addEventListener("click", ()=>{
+            GoToNextPrevious(mainPictures, homePicture)
+        })
+    }
 
     const closeIcon = document.getElementById("icon-close");
+
 
     closeIcon.addEventListener("click", ()=>{
         lightboxGallery.style.display = "none";
     })
 
-    const iconPrevious = document.getElementById("icon-previous");
-    const iconNext = document.getElementById("icon-next");
+
+
 
     const lightboxSmallPictures = document.querySelectorAll(".lightbox-small-picture");
     let lightboxMainPicture = document.getElementById("lightbox-main-picture");
@@ -166,27 +177,79 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const bigPictures = document.querySelectorAll(".big-picture");
+    console.log(bigPictures) //array
+    console.log(lightboxMainPicture) //mainImage
 
-    for (let i = 0; i < bigPictures.length; i++) {
+
+
+    // function goToNext(array,mainImage){
+    //     for (let i = 0; i < array.length; i++) {
+    //         iconNext.style.display = "block";
+    //         iconNext.addEventListener("click", ()=>{
+    //             next++;
+    //             mainImage.src = array[next].src;
+    //             iconPrevious.style.display = "block";
+    //             if(next === 3){
+    //                 iconNext.style.display = "none";
+    //             }
+    //         })
+    //     }
+    // }
+    // function goToPrevious(array, mainImage){
+    //     for (let i = 0; i < array.length; i++) {
+    //     iconNext.style.display = "block";
+    //      iconPrevious.addEventListener("click", ()=>{
+    //         next--;
+    //         mainImage.src = array[next].src;
+    //         iconNext.style.display = "block";
+    //         if(next === 0){
+    //             iconPrevious.style.display = "none";
+    //         }
+    //     })  
+    // }
+
+    
+    function GoToNextPrevious(array, mainImage){
+    for (let i = 0; i < array.length; i++) {
         let next = 0;
         iconNext.style.display = "block";
         iconNext.addEventListener("click", ()=>{
             next++;
-            lightboxMainPicture.src = bigPictures[next].src;
+            mainImage.src = array[next].src;
             iconPrevious.style.display = "block";
             if(next === 3){
                 iconNext.style.display = "none";
             }
-            console.log(next)
         })
         iconPrevious.addEventListener("click", ()=>{
             next--;
-            lightboxMainPicture.src = bigPictures[next].src;
+            mainImage.src = array[next].src;
             iconNext.style.display = "block";
             if(next === 0){
                 iconPrevious.style.display = "none";
             }
-            console.log(next)
         })  
     }
+    }
+    
+    // for (let i = 0; i < bigPictures.length; i++) {
+    //     let next = 0;
+    //     iconNext.style.display = "block";
+    //     iconNext.addEventListener("click", ()=>{
+    //         next++;
+    //         lightboxMainPicture.src = bigPictures[next].src;
+    //         iconPrevious.style.display = "block";
+    //         if(next === 3){
+    //             iconNext.style.display = "none";
+    //         }
+    //     })
+    //     iconPrevious.addEventListener("click", ()=>{
+    //         next--;
+    //         lightboxMainPicture.src = bigPictures[next].src;
+    //         iconNext.style.display = "block";
+    //         if(next === 0){
+    //             iconPrevious.style.display = "none";
+    //         }
+    //     })  
+    // }
 });
