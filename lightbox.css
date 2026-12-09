@@ -1,20 +1,7 @@
 
-/* .highlight{
-    /* outline: 9999px solid rgba(0,0,0,0.5);
-
-} */
-
-
-/* .highlight{
-    background-color: hsl(220, 14%, 75%);
-    opacity: 25%;
-
-} */
-
 .lightbox-gallery{
     z-index: 100;
     background-color: hsl(0, 0%, 0%, 0.75);
-    /* opacity:75%; */
     position: fixed;
     top: 0;
     left: 0;
@@ -102,4 +89,10 @@
     background-position: center;
     border-radius: 50%;
     cursor: pointer;
+}
+
+/* le frecce del lightbox sono sempre presenti; il JS ne gestisce la visibility */
+.lightbox-gallery .icon-previous,
+.lightbox-gallery .icon-next{
+    display: block;
 }

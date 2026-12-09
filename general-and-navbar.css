@@ -50,6 +50,25 @@ nav{
     display:none;
 }
 
+/* menu mobile: pulsante di chiusura e overlay (visibili solo con il menu aperto) */
+.menu-close-item{
+    display: none;
+}
+.menu-close{
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    background: url(images/icon-close.svg) no-repeat center / contain;
+    cursor: pointer;
+}
+.menu-overlay{
+    position: fixed;
+    inset: 0;
+    background-color: hsl(0, 0%, 0%, 0.75);
+    z-index: 50;
+}
+
 .select-menu{
     display:flex;
     flex-direction: row;
@@ -65,7 +84,7 @@ nav{
     font-size:1.6rem;
 }
 
-.select-menu li:hover{
+.select-menu li:not(.menu-close-item):hover{
     cursor: pointer;
     border-bottom: 0.4rem solid var(--orange);
     color: var(--very-dark-blue);
@@ -185,10 +204,14 @@ nav{
 #cart-product-name{
     font-size:1.5rem;
 }
+#product-price{
+    font-size:1.5rem;
+}
 
 .cart-product-description{
     display: flex;
     flex-direction: column;
+    flex-grow: 3;
 }
 
 .price-container{

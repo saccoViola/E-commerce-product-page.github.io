@@ -22,10 +22,11 @@
     <main class="container">
       <!--top navigation menu-->
       <header class="top-nav">
-        <img src="images/icon-menu.svg" alt="icon hamburger menu" class="icon-menu">
+        <img src="images/icon-menu.svg" alt="Open menu" class="icon-menu" id="menu-open" role="button" tabindex="0" aria-controls="select-menu" aria-expanded="false">
         <img src="images/logo.svg" alt="logo" class="logo">
         <nav>
-          <ul class="select-menu">
+          <ul class="select-menu" id="select-menu">
+            <li class="menu-close-item"><button class="menu-close" id="menu-close" aria-label="Close menu"></button></li>
             <li>Collections</li>
             <li>Men</li>
             <li>Women</li>
@@ -35,7 +36,7 @@
           <div class="top-icons">
             <div style="position: relative;">
               <img src="images/icon-cart.svg" alt="cart icon" class="cart" id="cart"> 
-              <span id="cart-product-number" class="cart-product-number"></span>
+              <span id="cart-product-number" class="cart-product-number hidden"></span>
             </div>
             <img src="images/image-avatar.png" alt="avatar" class="avatar">
             <!--cart box-->
@@ -54,7 +55,7 @@
                     <div id="product-price">
 
                     </div>
-                    <span id="price-and-quantity"></span>
+                    <span id="price-and-quantity" class="bold"></span>
                 </div>
                 </div>
 
@@ -65,13 +66,14 @@
             </div>
           </div>
         </nav>
+        <div class="menu-overlay" id="menu-overlay" hidden></div>
       </header>
       <section class="main-content">
 
         <article class="product-images" id="product-images">
-          <span class="icon-previous"></span>
+          <span class="icon-previous" id="main-previous"></span>
           <img src="images/image-product-1.jpg" alt="detail product image big" class="main-picture" id="main-picture">
-          <span class="icon-next"></span>
+          <span class="icon-next" id="main-next"></span>
 
           <div class="small-images-under">
             <picture>
@@ -125,17 +127,9 @@
       </section>
       <section class="lightbox-gallery hidden" id="lightbox-gallery">
         <article class="product-images center">
-          <span class="icon-close" id="icon-close">
-            <!-- <svg class="icon-close" width="14" height="15" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="m11.596.782 2.122 2.122L9.12 7.499l4.597 4.597-2.122 2.122L7 9.62l-4.595 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782l4.595 4.596L11.596.782Z"
-                fill="#69707D"
-                fill-rule="evenodd"
-              />
-            </svg> -->
-          </span>
-          <span class="icon-previous" id="icon-previous"></span>
-          <span class="icon-next" id="icon-next"></span>
+          <span class="icon-close" id="icon-close"></span>
+          <span class="icon-previous" id="lightbox-previous"></span>
+          <span class="icon-next" id="lightbox-next"></span>
           <img src="images/image-product-1.jpg" alt="detail product image big" class="lightbox-main-picture" id="lightbox-main-picture">
 
           <div class="small-images-under">
@@ -160,9 +154,10 @@
             </picture>
             
           </div>
-
+        </article>
       </section>
     </main>
+    <script src="gallery.js"></script>
     <script src="script.js"></script>
     <script src="lightbox.js"></script>
   </body>

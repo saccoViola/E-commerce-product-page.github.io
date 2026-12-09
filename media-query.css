@@ -80,6 +80,35 @@
         display:none;
         
     }
+    .icon-menu{
+        cursor: pointer;
+    }
+    /* menu aperto: pannello laterale sopra l'overlay */
+    .select-menu.is-open{
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 65%;
+        max-width: 30rem;
+        height: auto;
+        margin: 0;
+        padding: 2.5rem;
+        gap: 2.5rem;
+        background-color: var(--white);
+        z-index: 60;
+    }
+    .select-menu.is-open li{
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--very-dark-blue);
+    }
+    .select-menu.is-open .menu-close-item{
+        display: block;
+        margin-bottom: 2rem;
+    }
     .main-content{
         display: flex;
         flex-direction: column;

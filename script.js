@@ -1,255 +1,101 @@
-document.addEventListener("DOMContentLoaded", () => {
-    //cart variables and actions
-
-    const cartIcon = document.getElementById("cart"); //cart icon navbar
-    const cartBox = document.getElementById("cart-box"); //cart box
-    const cartEmpty = document.getElementById("cart-empty"); //what we see when cart is empty
-    const cartProduct = document.getElementById("cart-products");//what we see when we have products in cart
-    
-    const addButton = document.getElementById("add-to-cart"); //add to cart button
-
-    const productName = document.getElementById("product-name"); //Fall Limited Edition Sneakers
-
-    const productDescription = document.getElementById("cart-product-description"); //product description we see in cart
-
-    const deleteButton = document.getElementById("delete-product");//icon bin
-    const checkoutButton = document.getElementById("checkout-button");//checkout button in cart
-    const cartProductName = document.getElementById("cart-product-name");//product name we see in cart
-    cartProductName.style.fontSize = "1.5rem";
-    const cartProductPrice = document.getElementById("product-price");
-    const price = document.getElementById("price");
-    let productPrice = price.innerHTML;
-
-    let cartProductNumber = document.getElementById("cart-product-number");
-    cartProductNumber.style.display = "none";
-
-    cartIcon.addEventListener("click", ()=>{
-        cartBox.classList.toggle("hidden");
-    })
-
-    document.addEventListener("click", (e) =>{
-        const isClickInside = cartBox.contains(e.target);
-        const isToggled = cartIcon.contains(e.target);
-        if(!isClickInside && !isToggled){
-            cartBox.classList.add("hidden");
-        }
-    })
-
-
-
-    //handling pictures in main page
-
-    const smallPictures = document.querySelectorAll(".small-picture");
-    let homePicture = document.getElementById("main-picture")
-    let mainPictures = document.querySelectorAll(".main-picture hidden");
-
-    console.log(mainPictures)
-    console.log(smallPictures)
-
-    smallPictures.forEach((picture) => {
-        picture.addEventListener("click", () => {
-            smallPictures.forEach(el => 
-                el.classList.remove("is-selected"));
-
-            picture.classList.add("is-selected"); 
-            if(picture.classList.contains("is-selected")){
-                let currentImage = picture.previousElementSibling;
-                console.log(currentImage);
-                // mainPictures.forEach((bigPicture) => {
-                //     bigPicture.src = currentImage.src;
-                // })
-                homePicture.src = currentImage.src;
-            } 
-        });
-    });
-
-    //quantity variables and actions
-    const minus = document.getElementById("minus");
-    const plus = document.getElementById("plus");
-    const quantity = document.getElementById("total-quantity");
-
-    let totQuantity = 0;
-    Number(totQuantity);
-
-    plus.addEventListener("click", ()=>{
-        totQuantity ++;
-        quantity.innerHTML = totQuantity;
-    })
-
-    minus.addEventListener("click", ()=>{
-        totQuantity --;
-        quantity.innerHTML = totQuantity
-    })
-
-    //Add to cart button
-    addButton.addEventListener("click", ()=>{
-        if(totQuantity > 0){
-            cartEmpty.style.display = "none";
-            addProductToCart()
-        }
-    })
-
-    deleteButton.addEventListener("click", ()=>{
-        cartEmpty.style.display = "flex";
-        cartProduct.classList.add("hidden");
-        checkoutButton.classList.add("hidden");
-        quantity.innerHTML = 0;
-        totQuantity = 0;
-        cartProductNumber.style.display = "none";
-    })
-
-    function addProductToCart() {
-        cartProduct.classList.remove("hidden");
-        checkoutButton.classList.remove("hidden");
-        cartProductName.innerHTML = productName.innerHTML;
-        productDescription.style.flexGrow = "3"
-        cartProductPrice.style.fontSize = "1.5rem";
-        cartProductPrice.innerHTML = "$ " + productPrice + " x " + totQuantity;
-        let quantityOrdered = document.getElementById("price-and-quantity");
-        // quantityOrdered.style.fontSize = "1.5rem";
-        quantityOrdered.classList.add("bold");
-
-        quantityOrdered.innerHTML = " $" + productPrice * totQuantity;
-        cartProductNumber.style.display = "block";
-        cartProductNumber.innerHTML = quantity.innerHTML;
-        
-    }
-
-    const iconPrevious = document.getElementById("icon-previous");
-    const iconNext = document.getElementById("icon-next");
-    //creating the lightbox
-
-    const lightboxGallery = document.getElementById("lightbox-gallery");
-
-    let lightboxContainer = document.createElement("div");
-    lightboxContainer.classList.add("flex-column");
-    lightboxContainer.style.zIndex = 1000;
-    lightboxGallery.appendChild(lightboxContainer);
-    lightboxContainer.classList.add("center")
-
-
-
-    lightboxGallery.style.display = "none"
-
-    // const body = document.getElementById("body");
-    if(window.innerWidth >= 800) {
-        homePicture.addEventListener("click", (e)=>{
-        e.preventDefault();
-        cartBox.classList.add("hidden");
-        lightboxGallery.style.display = "flex";
-        lightboxGallery.classList.remove("hidden");
-        GoToNextPrevious(bigPictures, lightboxMainPicture)
-        })
-    } else{
-        iconNext.addEventListener("click", ()=>{
-            GoToNextPrevious(mainPictures, homePicture)
-        })
-    }
-
-    const closeIcon = document.getElementById("icon-close");
-
-
-    closeIcon.addEventListener("click", ()=>{
-        lightboxGallery.style.display = "none";
-    })
-
-
-
-
-    const lightboxSmallPictures = document.querySelectorAll(".lightbox-small-picture");
-    let lightboxMainPicture = document.getElementById("lightbox-main-picture");
-
-    lightboxSmallPictures.forEach((picture) => {
-        picture.addEventListener("click", () => {
-            lightboxSmallPictures.forEach(el => 
-                el.classList.remove("is-selected"));
-                iconPrevious.style.display = "block";
-                iconNext.style.display = "block";
-
-            picture.classList.add("is-selected"); 
-            if(picture.classList.contains("is-selected")){
-                let currentImage = picture.previousElementSibling;
-                console.log(currentImage);
-                console.log(lightboxMainPicture)
-                lightboxMainPicture.src = currentImage.src;
-            } 
-        });
-    });
-
-    const bigPictures = document.querySelectorAll(".big-picture");
-    console.log(bigPictures) //array
-    console.log(lightboxMainPicture) //mainImage
-
-
-
-    // function goToNext(array,mainImage){
-    //     for (let i = 0; i < array.length; i++) {
-    //         iconNext.style.display = "block";
-    //         iconNext.addEventListener("click", ()=>{
-    //             next++;
-    //             mainImage.src = array[next].src;
-    //             iconPrevious.style.display = "block";
-    //             if(next === 3){
-    //                 iconNext.style.display = "none";
-    //             }
-    //         })
-    //     }
-    // }
-    // function goToPrevious(array, mainImage){
-    //     for (let i = 0; i < array.length; i++) {
-    //     iconNext.style.display = "block";
-    //      iconPrevious.addEventListener("click", ()=>{
-    //         next--;
-    //         mainImage.src = array[next].src;
-    //         iconNext.style.display = "block";
-    //         if(next === 0){
-    //             iconPrevious.style.display = "none";
-    //         }
-    //     })  
-    // }
-
-    
-    function GoToNextPrevious(array, mainImage){
-    for (let i = 0; i < array.length; i++) {
-        let next = 0;
-        iconNext.style.display = "block";
-        iconNext.addEventListener("click", ()=>{
-            next++;
-            mainImage.src = array[next].src;
-            iconPrevious.style.display = "block";
-            if(next === 3){
-                iconNext.style.display = "none";
-            }
-        })
-        iconPrevious.addEventListener("click", ()=>{
-            next--;
-            mainImage.src = array[next].src;
-            iconNext.style.display = "block";
-            if(next === 0){
-                iconPrevious.style.display = "none";
-            }
-        })  
-    }
-    }
-    
-    // for (let i = 0; i < bigPictures.length; i++) {
-    //     let next = 0;
-    //     iconNext.style.display = "block";
-    //     iconNext.addEventListener("click", ()=>{
-    //         next++;
-    //         lightboxMainPicture.src = bigPictures[next].src;
-    //         iconPrevious.style.display = "block";
-    //         if(next === 3){
-    //             iconNext.style.display = "none";
-    //         }
-    //     })
-    //     iconPrevious.addEventListener("click", ()=>{
-    //         next--;
-    //         lightboxMainPicture.src = bigPictures[next].src;
-    //         iconNext.style.display = "block";
-    //         if(next === 0){
-    //             iconPrevious.style.display = "none";
-    //         }
-    //     })  
-    // }
+// Galleria principale (miniature su desktop, frecce su mobile)
+const mainPicture = document.getElementById("main-picture");
+const productGallery = createGallery({
+  mainImage: mainPicture,
+  thumbnails: document.querySelectorAll(".small-picture"),
+  previousButton: document.getElementById("main-previous"),
+  nextButton: document.getElementById("main-next"),
 });
+
+// Menu mobile (hamburger)
+const menuOpenButton = document.getElementById("menu-open");
+const menuCloseButton = document.getElementById("menu-close");
+const selectMenu = document.getElementById("select-menu");
+const menuOverlay = document.getElementById("menu-overlay");
+
+function setMenuOpen(isOpen) {
+  selectMenu.classList.toggle("is-open", isOpen);
+  menuOverlay.hidden = !isOpen;
+  menuOpenButton.setAttribute("aria-expanded", String(isOpen));
+}
+
+menuOpenButton.addEventListener("click", () => setMenuOpen(true));
+menuOpenButton.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    setMenuOpen(true);
+  }
+});
+menuCloseButton.addEventListener("click", () => setMenuOpen(false));
+menuOverlay.addEventListener("click", () => setMenuOpen(false));
+desktopQuery.addEventListener("change", () => setMenuOpen(false));
+
+// Carrello
+const cartIcon = document.getElementById("cart");
+const cartBox = document.getElementById("cart-box");
+const cartEmpty = document.getElementById("cart-empty");
+const cartProducts = document.getElementById("cart-products");
+const cartProductName = document.getElementById("cart-product-name");
+const cartProductPrice = document.getElementById("product-price");
+const cartTotal = document.getElementById("price-and-quantity");
+const cartBadge = document.getElementById("cart-product-number");
+const checkoutButton = document.getElementById("checkout-button");
+const deleteButton = document.getElementById("delete-product");
+
+const productName = document.getElementById("product-name").textContent;
+const productPrice = Number(document.getElementById("price").textContent);
+
+cartIcon.addEventListener("click", () => cartBox.classList.toggle("hidden"));
+
+document.addEventListener("click", (e) => {
+  if (!cartBox.contains(e.target) && !cartIcon.contains(e.target)) {
+    cartBox.classList.add("hidden");
+  }
+});
+
+function formatPrice(value) {
+  return "$" + value.toFixed(2);
+}
+
+function showCart(cartQuantity) {
+  const isEmpty = cartQuantity === 0;
+
+  cartEmpty.classList.toggle("hidden", !isEmpty);
+  cartProducts.classList.toggle("hidden", isEmpty);
+  checkoutButton.classList.toggle("hidden", isEmpty);
+  cartBadge.classList.toggle("hidden", isEmpty);
+
+  if (!isEmpty) {
+    cartProductName.textContent = productName;
+    cartProductPrice.textContent = `${formatPrice(productPrice)} x ${cartQuantity}`;
+    cartTotal.textContent = formatPrice(productPrice * cartQuantity);
+    cartBadge.textContent = cartQuantity;
+  }
+}
+
+// Selettore quantità
+const minusButton = document.getElementById("minus");
+const plusButton = document.getElementById("plus");
+const quantityLabel = document.getElementById("total-quantity");
+let quantity = 0;
+
+function setQuantity(value) {
+  quantity = Math.max(0, value); // niente quantità negative
+  quantityLabel.textContent = quantity;
+}
+
+plusButton.addEventListener("click", () => setQuantity(quantity + 1));
+minusButton.addEventListener("click", () => setQuantity(quantity - 1));
+
+document.getElementById("add-to-cart").addEventListener("click", () => {
+  if (quantity > 0) {
+    showCart(quantity);
+  }
+});
+
+deleteButton.addEventListener("click", () => {
+  setQuantity(0);
+  showCart(0);
+});
+
+showCart(0);
