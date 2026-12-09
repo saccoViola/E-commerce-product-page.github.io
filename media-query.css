@@ -38,11 +38,13 @@
         
     }
     .cart-box{
-        /* width: 47rem; */
-        width: 90vw;
-        height: 33rem;
-        right: -6rem;
+        width: 65vh;
+        height: 36rem;
+        right: 26rem;
+        left: 2rem;
         border-radius: 1rem;
+        top: 9rem;
+        max-width: 600px;      
     }
     .cart-box h5{
         height: 7rem;
@@ -54,7 +56,8 @@
         font-size: 2rem;
     }
     .cart-products{
-        width: 90vw;
+        margin-top: 4rem;
+        width: 100%;
     }
     .delete-icon{
         margin-right: 2rem;
@@ -65,11 +68,46 @@
     .avatar{
         margin-top: 0.5rem;
     }
+    .checkout-button{
+        width: 78%;
+        margin-left: 6rem;
+        margin-top: 6rem;
+        height: 7rem;
+    }
 
  
     .select-menu{
         display:none;
         
+    }
+    .icon-menu{
+        cursor: pointer;
+    }
+    /* menu aperto: pannello laterale sopra l'overlay */
+    .select-menu.is-open{
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 65%;
+        max-width: 30rem;
+        height: auto;
+        margin: 0;
+        padding: 2.5rem;
+        gap: 2.5rem;
+        background-color: var(--white);
+        z-index: 60;
+    }
+    .select-menu.is-open li{
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--very-dark-blue);
+    }
+    .select-menu.is-open .menu-close-item{
+        display: block;
+        margin-bottom: 2rem;
     }
     .main-content{
         display: flex;
@@ -80,6 +118,8 @@
         display: flex;
         position: relative;
     } */
+
+
      .product-images{
         flex:1;
         width: 100vh;
@@ -88,24 +128,28 @@
     .small-images-under{
         display: none;
     }
+
+
     .main-picture{
         margin-top: 0;
         border-radius: 0;
         background-size: cover;
-        height: 52rem;
+        height: 43rem;
         object-fit: cover;
-        width: 100vh;
-        max-width: 600px; 
+        width: 70vh;
+        max-width: 600px;
 
     }
     .icon-previous{
         top: 35rem;
         position: absolute;
+        display: block;
     }
     .icon-next{
         top: 35rem;
         left: 51rem;
         position: absolute;
+        display: block;
     }
     h2{
         font-size: 1.5rem;
@@ -114,7 +158,7 @@
     }
 
     h1{
-        font-size: 4rem;
+        font-size: 5rem;
     }
     .product-description{
         padding: 4rem;
@@ -124,7 +168,8 @@
     }
     .description{
         word-spacing: 0.3rem;
-        margin-right: 9rem;
+        margin-right: 1.3rem;
+        font-size: 2.3rem;
     }
     h4{
         font-size: 2rem;
